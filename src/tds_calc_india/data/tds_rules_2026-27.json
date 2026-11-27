@@ -1,0 +1,180 @@
+{
+  "_meta": {
+    "fy": "2026-27",
+    "valid_from": "2026-04-01",
+    "valid_to": "2027-03-31",
+    "act": "Income-tax Act, 2025 (in force from 01-Apr-2026)",
+    "confidence": "low",
+    "confidence_note": "Rates and thresholds are copied unchanged from FY 2025-26 (Income-tax Act, 1961 as amended by Finance Act 2025). New section references are best-known placeholders: resident TDS is believed to sit in the table under section 393(1), but table entry numbers and the equivalents of 206AA, 197, 201(1A) and 234E are NOT confirmed. Every entry is listed in VERIFY.md.",
+    "source": "Income-tax Act, 2025; values carried over from tds_rules_2025-26.json - VERIFY each against the Act, Income-tax Rules 2026 and Finance Act 2026",
+    "last_verified": "2026-11-27"
+  },
+  "rounding": "nearest_rupee",
+  "payee_types": {
+    "_comment": "4th character of PAN -> payee type used for rate selection",
+    "P": "individual_huf",
+    "H": "individual_huf",
+    "C": "company",
+    "F": "others",
+    "A": "others",
+    "B": "others",
+    "T": "others",
+    "L": "others",
+    "J": "others",
+    "G": "others"
+  },
+  "no_pan": {
+    "default_rate": 20,
+    "section_rates": {"393-GOODS": 5},
+    "rule": "Higher rate where PAN is not furnished (1961 Act Sec 206AA): higher of section rate or 20% (5% for purchase of goods)",
+    "new_section": "unknown - VERIFY (equivalent of 1961 Act Sec 206AA)",
+    "source": "Carried over from FY 2025-26"
+  },
+  "sections": {
+    "393-CONTRACT": {
+      "name": "Payments to contractors",
+      "family": "194C",
+      "new_section": "393(1) - table entry to VERIFY",
+      "old_section": "194C",
+      "aliases": ["194C"],
+      "rates": {"individual_huf": 1, "others": 2, "company": 2},
+      "threshold": {"type": "single_or_aggregate", "single": 30000, "aggregate": 100000},
+      "source": "Carried over from 1961 Act Sec 194C"
+    },
+    "393-FTS": {
+      "name": "Fees for technical services, royalty for films, call centre (2%)",
+      "family": "194J",
+      "new_section": "393(1) - table entry to VERIFY",
+      "old_section": "194J (FTS)",
+      "aliases": ["194J_FTS", "194J(a)", "194JA", "194J-FTS"],
+      "rates": {"all": 2},
+      "threshold": {"type": "aggregate", "aggregate": 50000},
+      "source": "Carried over from 1961 Act Sec 194J"
+    },
+    "393-PROF": {
+      "name": "Fees for professional services, royalty, non-compete (10%)",
+      "family": "194J",
+      "new_section": "393(1) - table entry to VERIFY",
+      "old_section": "194J (professional)",
+      "aliases": ["194J_PROF", "194J(b)", "194JB", "194J-PROF", "194J"],
+      "rates": {"all": 10},
+      "threshold": {"type": "aggregate", "aggregate": 50000},
+      "source": "Carried over from 1961 Act Sec 194J"
+    },
+    "393-DIRECTOR": {
+      "name": "Remuneration / fees / commission to a director (no threshold)",
+      "family": "194J",
+      "new_section": "393(1) - table entry to VERIFY",
+      "old_section": "194J(1)(ba)",
+      "aliases": ["194J_DIRECTOR", "194J(ba)", "194J-DIR"],
+      "rates": {"all": 10},
+      "threshold": {"type": "none"},
+      "source": "Carried over from 1961 Act Sec 194J(1)(ba)"
+    },
+    "393-RENT-PM": {
+      "name": "Rent - plant, machinery or equipment (2%)",
+      "family": "194I",
+      "new_section": "393(1) - table entry to VERIFY",
+      "old_section": "194-I (P&M)",
+      "aliases": ["194I_PM", "194I(a)", "194IA_PM"],
+      "rates": {"all": 2},
+      "threshold": {"type": "per_month", "per_month": 50000},
+      "source": "Carried over from 1961 Act Sec 194-I"
+    },
+    "393-RENT-LB": {
+      "name": "Rent - land, building or furniture (10%)",
+      "family": "194I",
+      "new_section": "393(1) - table entry to VERIFY",
+      "old_section": "194-I (L&B)",
+      "aliases": ["194I_LB", "194I(b)", "194I"],
+      "rates": {"all": 10},
+      "threshold": {"type": "per_month", "per_month": 50000},
+      "source": "Carried over from 1961 Act Sec 194-I"
+    },
+    "393-COMMISSION": {
+      "name": "Commission or brokerage",
+      "family": "194H",
+      "new_section": "393(1) - table entry to VERIFY",
+      "old_section": "194H",
+      "aliases": ["194H"],
+      "rates": {"all": 2},
+      "threshold": {"type": "aggregate", "aggregate": 20000},
+      "source": "Carried over from 1961 Act Sec 194H"
+    },
+    "393-GOODS": {
+      "name": "Purchase of goods (buyer turnover > Rs 10 crore)",
+      "family": "194Q",
+      "new_section": "393(1) - table entry to VERIFY",
+      "old_section": "194Q",
+      "aliases": ["194Q"],
+      "rates": {"all": 0.1},
+      "threshold": {"type": "excess_over", "excess_over": 5000000},
+      "source": "Carried over from 1961 Act Sec 194Q"
+    },
+    "393-PARTNER": {
+      "name": "Salary, remuneration, interest, bonus or commission to partners by a firm",
+      "family": "194T",
+      "new_section": "393(1) - table entry to VERIFY",
+      "old_section": "194T",
+      "aliases": ["194T", "194-T"],
+      "rates": {"all": 10},
+      "threshold": {"type": "aggregate", "aggregate": 20000},
+      "source": "Carried over from 1961 Act Sec 194T"
+    },
+    "393-INT-BANK": {
+      "name": "Interest by bank / co-operative bank / post office (non-senior)",
+      "family": "194A",
+      "new_section": "393(1) - table entry to VERIFY",
+      "old_section": "194A (bank)",
+      "aliases": ["194A_BANK"],
+      "rates": {"all": 10},
+      "threshold": {"type": "aggregate", "aggregate": 50000},
+      "source": "Carried over from 1961 Act Sec 194A"
+    },
+    "393-INT-BANK-SENIOR": {
+      "name": "Interest by bank / co-operative bank / post office to senior citizen",
+      "family": "194A",
+      "new_section": "393(1) - table entry to VERIFY",
+      "old_section": "194A (bank, senior citizen)",
+      "aliases": ["194A_BANK_SENIOR"],
+      "rates": {"all": 10},
+      "threshold": {"type": "aggregate", "aggregate": 100000},
+      "source": "Carried over from 1961 Act Sec 194A"
+    },
+    "393-INT-OTHERS": {
+      "name": "Interest other than on securities - other payers",
+      "family": "194A",
+      "new_section": "393(1) - table entry to VERIFY",
+      "old_section": "194A (others)",
+      "aliases": ["194A_OTHERS", "194A"],
+      "rates": {"all": 10},
+      "threshold": {"type": "aggregate", "aggregate": 10000},
+      "source": "Carried over from 1961 Act Sec 194A"
+    }
+  },
+  "lower_deduction_certificate": {
+    "new_section": "unknown - VERIFY (equivalent of 1961 Act Sec 197)"
+  },
+  "interest_201_1a": {
+    "not_deducted_rate_per_month": 1.0,
+    "deducted_not_paid_rate_per_month": 1.5,
+    "month_counting": "calendar",
+    "new_section": "unknown - VERIFY (equivalent of 1961 Act Sec 201(1A))",
+    "source": "Carried over from FY 2025-26"
+  },
+  "payment_due": {
+    "day": 7,
+    "march_due": {"month": 4, "day": 30},
+    "source": "Carried over from Rule 30(2) of the 1961 Rules - VERIFY under Income-tax Rules 2026"
+  },
+  "late_fee_234e": {
+    "per_day": 200,
+    "cap": "tds_amount",
+    "new_section": "unknown - VERIFY (equivalent of 1961 Act Sec 234E)",
+    "source": "Carried over from FY 2025-26"
+  },
+  "return_due_dates": {
+    "Q1": "07-31", "Q2": "10-31", "Q3": "01-31", "Q4": "05-31",
+    "source": "Carried over from Rule 31A of the 1961 Rules - VERIFY"
+  }
+}

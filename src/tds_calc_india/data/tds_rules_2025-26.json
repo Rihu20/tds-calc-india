@@ -1,0 +1,134 @@
+{
+  "_meta": {
+    "fy": "2025-26",
+    "valid_from": "2025-04-01",
+    "valid_to": "2026-03-31",
+    "act": "Income-tax Act, 1961 as amended by the Finance Act, 2025",
+    "source": "Income-tax Act 1961 Sec 194A, 194C, 194H, 194I, 194J, 194Q, 197, 201(1A), 206AA, 234E; Finance Act 2025 (threshold changes effective 01-Apr-2025); Finance (No. 2) Act 2024 (194H rate 2% from 01-Oct-2024)",
+    "last_verified": "2026-11-27",
+    "note": "From 01-Apr-2026 the Income-tax Act, 2025 applies and TDS provisions are renumbered. Add a new rules file for FY 2026-27 instead of editing this one."
+  },
+  "rounding": "nearest_rupee",
+  "payee_types": {
+    "_comment": "4th character of PAN -> payee type used for rate selection",
+    "P": "individual_huf",
+    "H": "individual_huf",
+    "C": "company",
+    "F": "others",
+    "A": "others",
+    "B": "others",
+    "T": "others",
+    "L": "others",
+    "J": "others",
+    "G": "others"
+  },
+  "no_pan": {
+    "default_rate": 20,
+    "section_rates": {"194Q": 5},
+    "rule": "Sec 206AA: higher of the section rate, the rate in force, or 20% (5% for 194Q/194O)",
+    "source": "Sec 206AA Income-tax Act 1961"
+  },
+  "sections": {
+    "194C": {
+      "name": "Payments to contractors",
+      "rates": {"individual_huf": 1, "others": 2, "company": 2},
+      "threshold": {"type": "single_or_aggregate", "single": 30000, "aggregate": 100000},
+      "source": "Sec 194C"
+    },
+    "194J_FTS": {
+      "name": "Fees for technical services, royalty for films, call centre (2%)",
+      "aliases": ["194J(a)", "194JA", "194J-FTS"],
+      "rates": {"all": 2},
+      "threshold": {"type": "aggregate", "aggregate": 50000},
+      "source": "Sec 194J(1) proviso; threshold raised to Rs 50,000 by Finance Act 2025"
+    },
+    "194J_PROF": {
+      "name": "Fees for professional services, royalty, non-compete (10%)",
+      "aliases": ["194J(b)", "194JB", "194J-PROF", "194J"],
+      "rates": {"all": 10},
+      "threshold": {"type": "aggregate", "aggregate": 50000},
+      "source": "Sec 194J(1); threshold raised to Rs 50,000 by Finance Act 2025"
+    },
+    "194J_DIRECTOR": {
+      "name": "Remuneration / fees / commission to a director (no threshold)",
+      "aliases": ["194J(ba)", "194J-DIR"],
+      "rates": {"all": 10},
+      "threshold": {"type": "none"},
+      "source": "Sec 194J(1)(ba)"
+    },
+    "194I_PM": {
+      "name": "Rent - plant, machinery or equipment (2%)",
+      "aliases": ["194I(a)", "194IA_PM"],
+      "rates": {"all": 2},
+      "threshold": {"type": "per_month", "per_month": 50000},
+      "source": "Sec 194-I; threshold Rs 50,000 per month or part of a month (Finance Act 2025)"
+    },
+    "194I_LB": {
+      "name": "Rent - land, building or furniture (10%)",
+      "aliases": ["194I(b)", "194I"],
+      "rates": {"all": 10},
+      "threshold": {"type": "per_month", "per_month": 50000},
+      "source": "Sec 194-I; threshold Rs 50,000 per month or part of a month (Finance Act 2025)"
+    },
+    "194H": {
+      "name": "Commission or brokerage",
+      "rates": {"all": 2},
+      "threshold": {"type": "aggregate", "aggregate": 20000},
+      "source": "Sec 194H; rate 2% from 01-Oct-2024; threshold Rs 20,000 (Finance Act 2025)"
+    },
+    "194Q": {
+      "name": "Purchase of goods (buyer turnover > Rs 10 crore)",
+      "rates": {"all": 0.1},
+      "threshold": {"type": "excess_over", "excess_over": 5000000},
+      "source": "Sec 194Q"
+    },
+    "194A_BANK": {
+      "name": "Interest by bank / co-operative bank / post office (non-senior)",
+      "rates": {"all": 10},
+      "threshold": {"type": "aggregate", "aggregate": 50000},
+      "source": "Sec 194A(3); threshold Rs 50,000 (Finance Act 2025)"
+    },
+    "194A_BANK_SENIOR": {
+      "name": "Interest by bank / co-operative bank / post office to senior citizen",
+      "rates": {"all": 10},
+      "threshold": {"type": "aggregate", "aggregate": 100000},
+      "source": "Sec 194A(3); threshold Rs 1,00,000 for senior citizens (Finance Act 2025)"
+    },
+    "194T": {
+      "name": "Salary, remuneration, interest, bonus or commission to partners by a firm",
+      "aliases": ["194-T"],
+      "rates": {"all": 10},
+      "threshold": {"type": "aggregate", "aggregate": 20000},
+      "effective_from": "2025-04-01",
+      "source": "Sec 194T inserted by Finance (No. 2) Act 2024, effective 01-Apr-2025"
+    },
+    "194A_OTHERS": {
+      "name": "Interest other than on securities - other payers",
+      "aliases": ["194A"],
+      "rates": {"all": 10},
+      "threshold": {"type": "aggregate", "aggregate": 10000},
+      "source": "Sec 194A(3); threshold Rs 10,000 (Finance Act 2025)"
+    }
+  },
+  "interest_201_1a": {
+    "not_deducted_rate_per_month": 1.0,
+    "deducted_not_paid_rate_per_month": 1.5,
+    "month_counting": "calendar",
+    "_month_counting_options": "calendar = every calendar month touched counts (TRACES/CPC practice); period = months or part from the start date",
+    "source": "Sec 201(1A) Income-tax Act 1961"
+  },
+  "payment_due": {
+    "day": 7,
+    "march_due": {"month": 4, "day": 30},
+    "source": "Rule 30(2) Income-tax Rules 1962"
+  },
+  "late_fee_234e": {
+    "per_day": 200,
+    "cap": "tds_amount",
+    "source": "Sec 234E Income-tax Act 1961"
+  },
+  "return_due_dates": {
+    "Q1": "07-31", "Q2": "10-31", "Q3": "01-31", "Q4": "05-31",
+    "source": "Rule 31A Income-tax Rules 1962"
+  }
+}

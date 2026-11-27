@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tds-calc-india"
+version = "0.1.0"
+description = "Indian TDS calculator: 194C/194J/194I/194H/194Q/194A with single & aggregate thresholds, 206AA, Sec 197 certificates, 201(1A) interest, 234E late fee, bulk Excel working."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Himanshu Dhyani" }]
+keywords = ["tds", "india", "income tax", "194c", "194j", "206aa", "234e", "201(1a)", "withholding tax"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Topic :: Office/Business :: Financial :: Accounting",
+]
+dependencies = ["openpyxl>=3.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+tds-calc = "tds_calc_india.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/Rihu20/tds-calc-india"
+Issues = "https://github.com/Rihu20/tds-calc-india/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+tds_calc_india = ["data/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
